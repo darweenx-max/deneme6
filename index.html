@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#030915" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<title>Yavrumun Özel Günü</title>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body class="password-locked">
+<section class="password-gate" id="passwordGate" aria-label="Şifre ekranı">
+  <div class="password-glow password-glow-a"></div>
+  <div class="password-glow password-glow-b"></div>
+  <div class="password-card">
+    <div class="password-lock" id="passwordLock" aria-hidden="true"><span class="lock-closed">🔒</span><span class="lock-open">🔓</span></div>
+    <p class="password-kicker">Hayatıma Özel</p>
+    <h1>Yavrumun<br><em>Özel Günü</em></h1>
+    <p class="password-copy">Bu uygulamayı senin için hazırladım. 🤍</p>
+    <p class="password-copy">Ama açabilmek için küçük bir şartım var.</p>
+    <p class="password-direct">Şifreyi benden alman gerekiyor.<br><strong>Bana yaz ya da ara, şifreyi söyleyeceğim. 💙</strong></p>
+    <form class="password-form" id="passwordForm" autocomplete="off">
+      <label for="passwordInput">Şifre</label>
+      <div class="password-input-wrap">
+        <input id="passwordInput" name="password" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-describedby="passwordMessage" autocomplete="one-time-code" />
+        <button class="password-eye" id="passwordEye" type="button" aria-label="Şifreyi göster">◉</button>
+      </div>
+      <button class="password-submit" type="submit"><span>Uygulamayı Aç</span><b>♡</b></button>
+      <p class="password-message" id="passwordMessage" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="password-success" id="passwordSuccess" aria-hidden="true">
+    <div class="success-lock">🔓</div>
+    <h2><span>Hoş geldin</span><strong>Doğum günü kızı</strong></h2>
+    <p>Şimdi asıl sürpriz başlıyor.</p>
+  </div>
+</section>
+
+<canvas id="stars"></canvas>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<section class="gate" id="gate">
+<div aria-label="Şevval'in çocukluk fotoğrafı" class="gate-photo">
+<img alt="Şevval'in çocukluk fotoğrafı" src="assets/photos/01-cocukluk.webp"/>
+</div>
+<div aria-hidden="true" class="lily-scene left"><div class="stem"></div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div><div class="flower"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
+<div aria-hidden="true" class="lily-scene right"><div class="stem"></div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div><div class="flower"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
+<div class="gate-inner">
+<p class="eyebrow">FURKAN'DAN ŞEVVAL'E</p>
+<h1>Yavrumun<br/><em>Özel Günü</em></h1>
+<div class="date-pill"><span>28</span><small>AĞUSTOS</small></div>
+<p class="gate-copy">Çok merak ettiğin sürpriz<br/><strong>işte geldi.</strong></p>
+<button class="primary-btn" id="openSurprise"><span>Sürprizi Aç</span><b>♡</b></button>
+<p class="sound-hint">En güzel deneyim için sesi aç ✦</p>
+</div>
+</section>
+<main aria-hidden="true" class="app" id="app">
+<header class="first-memory" data-note="Seni ilk bu halinle tanıdım. İyi ki tanımışım bebeğim. ❤️" data-photo="assets/photos/02-deniz.webp" id="home">
+<img alt="Şevval deniz kenarında" src="assets/photos/02-deniz.webp"/>
+<div class="first-memory-shade"></div>
+<nav class="topbar"><button class="brand" data-go="home">YÖG</button><button class="icon-btn" id="soundBtn">♫</button></nav>
+<div class="tap-hint">Fotoğrafa dokun ♡</div>
+<div class="scroll-cue"><span></span><small>kaydır</small></div>
+</header>
+<section class="love-counter-section" id="loveCounter" aria-label="Tanıştığımızdan beri geçen süre">
+  <div class="love-counter-glow love-counter-glow-a" aria-hidden="true"></div>
+  <div class="love-counter-glow love-counter-glow-b" aria-hidden="true"></div>
+  <div class="love-counter-card reveal">
+    <div class="love-counter-heart" aria-hidden="true"><span>♥</span></div>
+    <p class="love-counter-kicker">BİZİM HİKÂYEMİZ</p>
+    <h2>Tanıştığımızdan beri<br/><em>geçen güzel zaman...</em></h2>
+    <button class="love-counter-date" id="loveCounterDate" type="button" aria-label="Tanışma tarihi 1 Ağustos 2025">
+      <span>01</span><i>•</i><span>08</span><i>•</i><span>2025</span>
+    </button>
+    <div class="love-counter-grid" aria-live="polite">
+      <div class="love-time-box"><strong id="loveDays">0</strong><small>GÜN</small></div>
+      <div class="love-time-box"><strong id="loveHours">00</strong><small>SAAT</small></div>
+      <div class="love-time-box"><strong id="loveMinutes">00</strong><small>DAKİKA</small></div>
+      <div class="love-time-box"><strong id="loveSeconds">00</strong><small>SANİYE</small></div>
+    </div>
+    <p class="love-counter-copy">Ve her geçen saniye seni<br/><b>biraz daha çok seviyorum...</b></p>
+    <div class="love-counter-line" aria-hidden="true"><span></span><i>♡</i><span></span></div>
+  </div>
+</section>
+<section class="emotional-interactions" id="emotionalInteractions" aria-label="Kalbimdeki yerin ve zaman dursa">
+  <div class="emotion-card heart-place-card reveal">
+    <span class="emotion-kicker">SADECE SANA AİT</span>
+    <h2>Kalbimdeki Yerin</h2>
+    <p class="emotion-intro">Sana ait olan yere dokun.</p>
+    <button class="heart-line-trigger" id="heartPlaceButton" type="button" aria-label="Kalbimdeki yerini aç">
+      <svg viewBox="0 0 220 190" aria-hidden="true">
+        <path d="M110 168C94 150 36 115 27 73C19 35 62 14 91 38C101 46 107 56 110 65C113 56 119 46 129 38C158 14 201 35 193 73C184 115 126 150 110 168Z"/>
+      </svg>
+      <span class="heart-trigger-light"></span>
+      <small>DOKUN</small>
+    </button>
+  </div>
+
+  <div class="emotion-card time-stop-card reveal">
+    <span class="emotion-kicker">BİRKAÇ SANİYELİĞİNE</span>
+    <h2>Eğer Zaman Dursa...</h2>
+    <p class="emotion-intro">Seninle geçen güzel anları biraz daha uzun yaşayabilmek için...</p>
+    <button class="emotion-button time-stop-button" id="timeStopButton" type="button"><span>⌛</span> Zamanı durdur</button>
+    <div class="time-stop-message" id="timeStopMessage" aria-live="polite" aria-hidden="true">
+      <p id="timeStopLine">Eğer elimde olsaydı...</p>
+      <div class="time-stop-progress"><span id="timeStopProgress"></span></div>
+    </div>
+  </div>
+</section>
+<section class="experience-hub" id="experiences">
+<div class="hub-orbit hub-orbit-a"></div><div class="hub-orbit hub-orbit-b"></div>
+<div class="hub-head reveal">
+<span class="hub-badge">Hayatıma Özel</span>
+<h2>Dokunduğun her yerde<br/><em>başka bir sürpriz.</em></h2>
+<p>Bugün sadece gezme; merak et, dokun ve keşfet.</p>
+</div>
+<div class="daily-card reveal">
+<div class="daily-icon">☀</div><div><small id="dailyDate">BUGÜN</small><strong id="dailyMessage">Bugün kendine biraz zaman ayır olur mu? ❤️</strong></div>
+</div>
+<button aria-label="Gizli tarih" class="secret-date reveal" id="secretDate">01 • 08 • 2025</button>
+<div class="special-actions">
+<button class="premium-card blue reveal" id="saySomething"><span class="pc-icon">💙</span><span class="pc-copy"><small>HER DOKUNUŞTA YENİ</small><b>Sana Sığdıramadığım Kelimelerim</b><em>Furkan'dan sana küçük bir cümle</em></span><i>Dokun <strong>→</strong></i></button>
+<button class="premium-card rose reveal" id="openEnvelopes"><span class="pc-icon">💌</span><span class="pc-copy"><small>SADECE SANA</small><b>Dijital Zarflar</b><em>Doğru an için saklanan mektuplar</em></span><i>4 zarf <strong>→</strong></i></button>
+</div>
+<div class="games-intro reveal">
+<span class="games-kicker">KÜÇÜK SÜRPRİZLER</span>
+<h3>Biraz dokun,<br/><em>biraz da eğlen.</em></h3>
+<p>Her kartın içinde yalnızca sana hazırlanmış küçük bir sürpriz var.</p>
+</div>
+<div class="games-stack">
+<button class="premium-card game-card gold reveal" id="openBouquet"><span class="game-number">01</span><span class="pc-icon">💐</span><span class="pc-copy"><small>ÇİÇEKLERİ SEN SEÇ</small><b>Buket Oluştur</b><em>Şevval'e özel küçük bir buket hazırla.</em></span><span class="game-open">Başla <strong>↗</strong></span></button>
+<button class="premium-card game-card violet reveal" id="cleanPolaroid"><span class="game-number">02</span><span class="pc-icon">📸</span><span class="pc-copy"><small>BUĞUYU TEMİZLE</small><b>Polaroidi Temizle</b><em>Gizlenen fotoğrafı dokunarak ortaya çıkar.</em></span><span class="game-open">Aç <strong>↗</strong></span></button>
+<button class="premium-card game-card teal reveal" id="messageHunt"><span class="game-number">03</span><span class="pc-icon">💌</span><span class="pc-copy"><small>5 KALBİ BUL</small><b>Mesaj Avı</b><em>Saklanan kalpleri bul ve gizli mesajı aç.</em></span><span class="game-open">Ara <strong>↗</strong></span></button>
+<button class="premium-card game-card night reveal" id="lightCandles"><span class="game-number">04</span><span class="pc-icon">🕯️</span><span class="pc-copy"><small>MUMLARI TEK TEK YAK</small><b>Mumları Yak</b><em>Beş mumu yak ve doğum günü dileğini hazırla.</em></span><span class="game-open">Yak <strong>↗</strong></span></button>
+<button class="premium-card game-card ruby reveal" id="openLily"><span class="game-number">05</span><span class="pc-icon">🌺</span><span class="pc-copy"><small>YAPRAKLARI BİRLEŞTİR</small><b>Zambağı Tamamla</b><em>Dağılmış yaprakları zarif bir çiçeğe dönüştür.</em></span><span class="game-open">Birleştir <strong>↗</strong></span></button>
+<button class="premium-card game-card mint reveal" id="petalGame"><span class="game-number">06</span><span class="pc-icon">🌸</span><span class="pc-copy"><small>10 YAPRAK TOPLA</small><b>Yaprak Avı</b><em>Uçuşan yaprakları yakala ve sürprizi kazan.</em></span><span class="game-open">Oyna <strong>↗</strong></span></button>
+</div>
+<div class="discovery-count reveal"><span id="discoveryNumber">0</span><small>/ 8 sürpriz keşfedildi</small><div><i id="discoveryBar"></i></div></div>
+</section>
+<section aria-label="Şevval'in fotoğraf galerisi" class="memory-story vertical-gallery" id="story"><div class="vertical-gallery-head reveal"><div class="section-kicker">EN GÜZEL HÂLLERİN</div>
+<h3>Sana bakarken<br/><em>aklımdan geçenler.</em></h3>
+<p>Her fotoğrafında sana söylemek istediğim başka bir cümle var.</p>
+<button class="primary-btn" id="startMemories" type="button">Fotoğraflara Geç <b>↓</b></button></div><div class="vertical-memory-stack" id="verticalMemoryStack"><figure class="vertical-memory-card" data-memory-index="0"><div aria-label="1. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 1" loading="eager" src="assets/photos/02-deniz.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">01 / 14</small><p>Her şey bu fotoğraf ile başladı.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="1"><div aria-label="2. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 2" loading="lazy" src="assets/photos/03-yakin.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">02 / 14</small><p>Bu fotoğrafın yeri bende çok ayrı. Dilini çok seviyorum tatlı bebeğim.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="2"><div aria-label="3. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 3" loading="lazy" src="assets/photos/04-deniz-selfie.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">03 / 14</small><p>Bu fotoğrafa shop yapmıştın, saçın dağınık çıkıyor diye... Ama ben doğal halini kullandım. Seni böyle seviyorum.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="3"><div aria-label="4. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 4" loading="lazy" src="assets/photos/05-yesil.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">04 / 14</small><p>Bitiyorum sana ya.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="4"><div aria-label="5. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 5" loading="lazy" src="assets/photos/06-kafe.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">05 / 14</small><p>Bu fotoğraf bana resmen date yapmışız gibi bir his veriyor. Gözlerime öyle etkileyici bakıyorsun ki...</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="5"><div aria-label="6. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 6" loading="lazy" src="assets/photos/07-dil.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">06 / 14</small><p>Dilini ısırmak istediğim bir başka fotoğraf.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="6"><div aria-label="7. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 7" loading="lazy" src="assets/photos/08-elbise.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">07 / 14</small><p>Sesli gülüşün dışında gülüşünü ilk defa gördüğüm, benim için çok özel bir fotoğraf. En sevme sebebim de o gülüşünü uzun uzun izleyebilmek.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="7"><div aria-label="8. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 8" loading="lazy" src="assets/photos/09-beyaz.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">08 / 14</small><p>Bu fotoğrafı sen çok seviyordun.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="8"><div aria-label="9. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 9" loading="lazy" src="assets/photos/10-gunes.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">09 / 14</small><p>Güneş bile seni kıskanıp kareye girmiş.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="9"><div aria-label="10. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 10" loading="lazy" src="assets/photos/11-asansor-selfie.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">10 / 14</small><p>En sıradan anlarda bile fotoğrafı güzelleştiren bir hâlin var.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="10"><div aria-label="11. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 11" loading="lazy" src="assets/photos/12-araba-selfie.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">11 / 14</small><p>Bu fotoğrafa her baktığımda o anki yazışmalarımız geliyor aklıma. Sanki fotoğrafların benimle konuşuyor.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="11"><div aria-label="12. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 12" loading="lazy" src="assets/photos/13-pembe-elbise.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">12 / 14</small><p>Renkler sana değil, sen renklere güzellik katıyorsun.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="12"><div aria-label="13. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 13" loading="lazy" src="assets/photos/14-kafe-bordo.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">13 / 14</small><p>Sana kırmızı gerçekten çok yakışıyor.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure><figure class="vertical-memory-card" data-memory-index="13"><div aria-label="14. fotoğraf; çift dokununca kalp bırak" class="vertical-memory-media" tabindex="0"><img alt="Şevval'in fotoğrafı 14" loading="lazy" src="assets/photos/15-lacivert-elbise.webp"/><span aria-hidden="true" class="vertical-double-heart">♥</span></div><figcaption><small class="vertical-memory-count">14 / 14</small><p>En sevdiğin renk, en sevdiğim sen ve en sevdiğim kare.</p><span aria-hidden="true" class="vertical-memory-heart">♡</span></figcaption></figure></div><div class="vertical-gallery-final reveal"><small>EN GÜZEL HÂLLERİN</small>
+<h3>Her karede<br/><em>başka bir güzellik.</em></h3>
+<p>Bu bölümde yalnızca fotoğrafların değil,<br/>onlara bakarken içimden geçen küçük cümleler vardı.</p>
+<div class="memory-signature">Umarım kendine bazen<br/>benim gördüğüm kadar güzel bakarsın.<br/><b>Sevdiceğin Furkan 🤍</b></div></div></section>
+<section class="section message-section" id="message">
+<div aria-hidden="true" class="message-petals"></div>
+<div class="message-wrap reveal" id="birthdayLetter">
+<div class="wax">F</div>
+<p class="section-kicker">DOĞUM GÜNÜ MESAJIN</p>
+<div class="letter-intro cinematic-intro" id="letterIntro">
+<div class="cinema-line"><span></span><b>28 AĞUSTOS</b><span></span></div>
+<div aria-hidden="true" class="letter-lily">✦</div>
+<p class="cinema-whisper">Bir dakika...</p>
+<h3>Gitmeden önce<br/><em>sana söylemek istediğim bir şey var.</em></h3>
+<p>Bu, sıradan bir doğum günü mesajı değil. Sana ayırdığım küçük bir final sahnesi.</p>
+<button class="letter-btn final-open-btn" id="openLetter" type="button">Mektubu Aç <span>♡</span></button>
+</div>
+<div class="letter-reader" hidden="" id="letterReader">
+<div class="letter-progress"><span id="letterProgress"></span></div>
+<div class="letter-page cinematic-page" id="letterPage">
+<div class="paper-date">28 Ağustos <span>🤍</span></div>
+<div class="letter-ornament">✦</div>
+<div class="typed-message" id="typedMessage"></div>
+<figure class="letter-photo" hidden="" id="letterPhoto">
+<img alt="Şevval'in fotoğrafı" id="letterPhotoImg" src=""/>
+<figcaption id="letterPhotoNote"></figcaption>
+</figure>
+<div class="paper-signature">— Furkan</div>
+</div>
+<div class="letter-actions">
+<button class="letter-btn" id="nextLetter" type="button">Devam Et <span>♡</span></button>
+<button class="voice-letter-btn" id="voiceLetter" type="button" aria-pressed="false"><span aria-hidden="true">▶</span> Sesimle Dinle</button>
+<audio id="furkanVoiceMessage" preload="metadata" src="assets/furkan-dogum-gunu-mesaji.mp3"></audio>
+<audio id="furkanVoiceMessageContinue" preload="metadata" src="assets/dogum-gunu-mesaji-devam.mp3"></audio>
+<div class="voice-playback-status" id="voicePlaybackStatus" hidden aria-live="polite">
+  <span id="voiceCurrentTime">0:00</span><div class="voice-progress-track"><span id="voiceProgressFill"></span></div><span id="voiceDuration">2:18</span>
+  <p class="voice-controls-hint">Ses oynatıcısının hemen altındaki butonlardan dinleme hızını seçebilir, <strong>“1:10’a Atla”</strong> butonuyla istediğin bölüme geçebilirsin.</p>
+  <div class="voice-playback-controls" aria-label="Ses oynatma seçenekleri">
+    <button class="voice-speed-btn is-active" type="button" data-voice-speed="1">1x</button>
+    <button class="voice-speed-btn" type="button" data-voice-speed="1.5">1.5x</button>
+    <button class="voice-speed-btn" type="button" data-voice-speed="2">2x</button>
+    <button class="voice-skip-btn" id="voiceSkipTo70" type="button"><span aria-hidden="true">↠</span> 1:10’a Atla</button>
+  </div>
+</div>
+<button class="text-btn" hidden="" id="replayMessage" type="button">Baştan oku ↻</button>
+</div>
+<div class="voice-permission" id="voicePermission" hidden aria-live="polite" role="dialog" aria-modal="true" aria-labelledby="voicePermissionTitle">
+  <div class="voice-permission-card">
+    <span class="voice-permission-heart" aria-hidden="true">🤍</span>
+    <h4 id="voicePermissionTitle">Bu satırları yazarken keşke yanında olabilseydim...</h4>
+    <p>Ama en azından sesimi de sana bırakmak istedim. Doğum günü mesajımı kendi sesimden dinlemek ister misin?</p>
+    <div class="voice-permission-actions">
+      <button class="letter-btn" id="acceptVoice" type="button">🤍 Evet, dinle</button>
+      <button class="text-btn" id="declineVoice" type="button">Şimdilik hayır</button>
+    </div>
+  </div>
+</div>
+</div>
+<div class="letter-finale cake-finale" hidden="" id="letterFinale">
+<div class="cake-reveal-note" id="cakeRevealNote">Sana küçük bir sürpriz daha hazırladım...</div>
+<div aria-live="polite" class="cake-stage" id="cakeStage">
+<div class="cake-glow"></div>
+<div class="cake-frame" id="cakeFrame">
+<img alt="18 Şevval yazılı doğum günü pastası" src="assets/sevval-18-pasta.webp"/>
+<div class="cake-slice" id="cakeSlice" aria-hidden="true"><img alt="" src="assets/sevval-18-pasta.webp"/></div>
+<div aria-hidden="true" class="number-candles" id="numberCandles"><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span></div>
+</div>
+<p class="cake-title">18 Şevval</p>
+<p class="wish-prompt" id="wishPrompt" aria-live="polite"></p>
+<h3>İyi ki doğdun,<br><span>güzelim.</span> <span class="cake-heart">❤️</span></h3>
+<button class="letter-btn blow-btn" id="blowCandles" type="button"><span class="blow-main">Mumları üfle</span><small>Hazırsan dokun</small></button>
+<div class="lily-rain" id="lilyRain" aria-hidden="true"></div>
+<div class="secret-envelope-wrap" id="secretEnvelopeWrap" hidden>
+  <div class="secret-envelope-hint"><small>SANA AİT BİR NOT VAR</small><strong>Mektubu açmak için dokun</strong><span aria-hidden="true"></span></div>
+  <button class="secret-envelope" id="secretEnvelope" type="button" aria-label="Gizli zarfı aç">
+    <span class="secret-envelope-back"></span><span class="secret-envelope-letter">Şevval'e</span><span class="secret-envelope-flap"></span><span class="secret-envelope-pocket"></span><span class="secret-seal">F♡Ş</span>
+  </button>
+  <div class="secret-note" id="secretNote" hidden>
+    <p>Sen bende büyük iz bıraktın</p><p>Ben de sana.</p><strong>İleride dönüp belki bakabileceğin küçük bi hediye bırakıyorum</strong>
+    <button class="letter-btn cut-cake-btn" id="cutCake" type="button">🍰 İlk Dilimi Kes</button>
+  </div>
+</div>
+<div class="cake-wish" hidden="" id="cakeWish">
+<div class="plush-surprise" id="plushSurprise" hidden aria-live="polite">
+  <div class="plush-gift-stage" id="plushGiftStage">
+    <button class="plush-gift" id="plushGift" type="button" aria-label="Peluş hediyesini aç" onclick="openPlushGift(event)"><span></span><i></i></button>
+    <p>Hediyeyi açmak için dokun</p>
+  </div>
+  <div class="plush-reveal" id="plushReveal" hidden>
+    <div class="plush-pair" id="plushPair" aria-hidden="true">
+      <div class="teddy" id="birthdayTeddy">
+        <span class="teddy-ear teddy-ear-left"></span><span class="teddy-ear teddy-ear-right"></span>
+        <span class="teddy-head"><i class="teddy-eye teddy-eye-left"></i><i class="teddy-eye teddy-eye-right"></i><i class="teddy-muzzle"></i><i class="teddy-nose"></i></span>
+        <span class="teddy-body"></span><span class="teddy-arm teddy-arm-left"></span><span class="teddy-arm teddy-arm-right"></span>
+        <span class="teddy-foot teddy-foot-left"></span><span class="teddy-foot teddy-foot-right"></span>
+        <span class="teddy-bow"><i></i><b></b></span>
+      </div>
+      <div class="duck" id="birthdayDuck">
+        <span class="duck-head"><i class="duck-eye duck-eye-left"></i><i class="duck-eye duck-eye-right"></i><i class="duck-beak"></i></span>
+        <span class="duck-body"></span><span class="duck-wing duck-wing-left"></span><span class="duck-wing duck-wing-right"></span>
+        <span class="duck-foot duck-foot-left"></span><span class="duck-foot duck-foot-right"></span>
+      </div>
+    </div>
+    <div class="plush-note" id="plushNote">
+      <p>Ben sana sarılamadığım zamanlarda...</p>
+      <strong>Bu küçük ruhumuz birbirine güzel hislerle sarılsın</strong>
+    </div>
+    <button class="plush-hug-btn" id="plushHugBtn" type="button" onclick="hugTeddy(event)">Sarıl</button>
+    <div class="photo-gift-stage" id="photoGiftStage" hidden>
+      <button class="photo-gift" id="photoGift" type="button" aria-label="Fotoğraf hediyesini aç"><span></span><i></i></button>
+      <p>Bir hediyen daha var...</p>
+    </div>
+    <div class="plush-photo-reveal" id="plushPhotoReveal" hidden>
+      <button class="plush-photo-close" id="plushPhotoClose" type="button" aria-label="Fotoğrafı kapat">×</button>
+      <img src="assets/ayicik-ordek.webp" alt="Ayıcık ve ördek peluş oyuncağın birlikte fotoğrafı">
+      <p>Bu küçük ikiliyi sana emanet ediyorum. 🤍</p>
+    </div>
+  </div>
+</div>
+<div class="made-with-love">💙 Bu uygulama senin için sevgiyle hazırlandı.</div>
+</div>
+<button class="text-btn" id="restartLetter" type="button">Mektubu yeniden oku ↻</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section bedtime-tale-section" id="bedtimeTale" aria-labelledby="bedtimeTaleTitle">
+  <div class="bedtime-tale-card reveal">
+    <div class="bedtime-tale-copy">
+      <p class="bedtime-tale-kicker">HER GECE GİTTİĞİMİZ O YER</p>
+      <h3 id="bedtimeTaleTitle">Seni Uyuttuğum Masal</h3>
+      <div class="bedtime-tale-lines">
+        <p><strong>Hatırlıyor musun?</strong></p>
+        <p>Seni uyuturken anlattığım bir ev vardı…<br>Şöminesi hiç sönmeyen, camından karı izlediğimiz,<br>çocuklarımızın ve kedilerimizin yanımızda olduğu o ev.</p>
+        <p>O zamanlar yalnızca anlattığım bir masaldı…<br>Ama içindeki “biz”, benim için hep gerçekti.</p>
+      </div>
+      <button class="bedtime-tale-open" id="openBedtimeTale" type="button">Sana Anlattığım Yere Git <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+<section class="section chat-section" id="chat"><div class="section-kicker reveal">FURKAN'LA KONUŞ</div><h3 class="reveal">Sana cevap veren<br/><em>küçük bir sürpriz.</em></h3><div class="chat-card reveal"><div class="chat-head"><div class="avatar">F</div><div><b>Furkan</b><small><span></span> seni dinliyor</small></div></div><div class="messages" id="messages"><div class="bubble bot">Ben gerçek değilim. Furkan'ın sana bıraktığı küçük bir yapay zekâyım. İstediğin her şeyi benimle konuşabilirsin. Ama şunu söyleyeyim... Biraz onun gibi düşünüyorum. O yüzden bazen saçmalarsam şaşırma.</div></div><div class="feeling-row" aria-label="Hızlı duygu seçenekleri"><button data-quick="Bugün mutluyum">Mutluyum</button><button data-quick="Seni özledim">Özledim</button><button data-quick="Biraz üzgünüm">Üzgünüm</button><button data-quick="Bana romantik bir şey söyle">Bana bir şey söyle</button></div><div class="quick-row"><button data-quick="Furkan beni ne kadar seviyor?">Beni ne kadar seviyor?</button><button data-quick="Şu an bana sarılsan ne söylerdin?">Bana sarılsan?</button><button data-quick="Beni neden seviyorsun?">Beni neden seviyorsun?</button></div><form class="chat-input" id="chatForm"><input autocomplete="off" id="chatText" placeholder="Aklından geçeni yaz..."/><button aria-label="Gönder">➤</button></form></div></section>
+<section class="section affection-section" id="affection">
+  <div class="section-kicker reveal">SANA KÜÇÜK BİR RİCAM VAR</div>
+  <h3 class="reveal">Biraz daha<br/><em>yaklaşır mısın?</em></h3>
+  <div class="affection-grid reveal">
+    <article class="affection-card hug-card">
+      <div class="affection-icon" aria-hidden="true">🫂</div>
+      <small>SARILMAK İSTEDİĞİMDE</small>
+      <h4>Bana sarılır mısın bitanem?</h4>
+      <p id="hugReply">Şimdilik ekranın içinden de olsa, sana sımsıkı sarılmak istiyorum.</p>
+      <button class="affection-btn" id="hugBtn" type="button"><span>🤍</span> Sarıl Bana</button>
+    </article>
+    <article class="affection-card kiss-card">
+      <div class="affection-icon" aria-hidden="true">💋</div>
+      <small>KÜÇÜK BİR ÖPÜCÜK</small>
+      <h4>Haketmedim mi ama bir öpücük?</h4>
+      <p id="kissReply">Bir tanecik gönder; söz, en güzel yerde saklayacağım.</p>
+      <button class="affection-btn" id="kissBtn" type="button"><span>💋</span> Bir Öpücük Gönder</button>
+    </article>
+  </div>
+  <div class="affection-particles" id="affectionParticles" aria-hidden="true"></div>
+</section>
+<section class="section music-section" id="music">
+<div class="section-kicker reveal">Hayatıma Özel PLAYLIST</div>
+<h3 class="reveal">Bazı şarkılar<br/><em>bizim hikâyemiz olur.</em></h3>
+<div class="music-shell reveal" id="musicShell">
+<div class="music-visual" id="musicVisual">
+<div class="vinyl" id="vinyl"><div class="vinyl-label">YÖG</div></div>
+<div class="track-badge" id="trackBadge">DOĞUM GÜNÜ</div>
+<div class="now-meta"><small>ŞİMDİ ÇALIYOR</small><strong id="trackTitle">Doğum Günü</strong><span id="trackArtist">Melek Mosso</span></div>
+</div>
+<div class="lyrics-panel" id="lyricsPanel">
+<div class="lyrics-head"><span>Şarkı sözleri</span><button id="lyricsToggle" type="button">Gizle</button></div>
+<div aria-live="polite" class="lyrics-scroll" id="lyricsScroll"></div>
+</div>
+<div class="music-controls">
+<input aria-label="Şarkıda ilerle" class="seek" id="seek" max="1000" min="0" type="range" value="0"/>
+<div class="times"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+<div class="main-controls">
+<button aria-label="Önceki şarkı" id="prevTrack" type="button">⏮</button>
+<button aria-label="10 saniye geri" id="back10" type="button">−10</button>
+<button aria-label="Oynat" class="play" id="mainPlay" type="button">▶</button>
+<button aria-label="10 saniye ileri" id="forward10" type="button">+10</button>
+<button aria-label="Sonraki şarkı" id="nextTrack" type="button">⏭</button>
+</div>
+<div class="volume-row"><button aria-label="Sesi kapat" id="muteBtn" type="button">🔊</button><input aria-label="Ses seviyesi" id="volume" max="1" min="0" step="0.01" type="range" value="0.82"/><span id="volumeText">82%</span></div>
+</div>
+<div class="playlist" id="playlist"></div>
+</div>
+</section>
+<footer class="finale" id="finale">
+<p class="eyebrow reveal">SONSUZ BİR İYİ Kİ</p>
+<h3 class="reveal">İyi ki doğdun<br/><em>Şevval.</em></h3>
+<div class="signature reveal">Furkan’dan, bütün kalbiyle ♡</div>
+<div class="eye-tribute reveal">
+<div class="eye-frame">
+<img alt="Şevval'in kahverengi gözü" src="assets/sevval-goz.webp"/>
+</div>
+<blockquote>Bir bakışın var; ne anlatılacak kadar kısa, ne de unutulacak kadar sıradan.</blockquote>
+<span aria-hidden="true" class="eye-heart">♡</span>
+</div>
+</footer>
+</main>
+
+
+<div class="heart-place-overlay" id="heartPlaceOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="heartPlaceTitle">
+  <div class="heart-place-ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="heart-place-panel">
+    <p class="heart-place-kicker">KALBİMDEKİ YERİN</p>
+    <div class="heart-drawing" aria-hidden="true">
+      <svg viewBox="0 0 240 210"><path d="M120 187C101 166 38 129 28 80C19 38 65 13 97 40C108 49 116 61 120 73C124 61 132 49 143 40C175 13 221 38 212 80C202 129 139 166 120 187Z"/></svg>
+      <span class="heart-core"></span>
+    </div>
+    <h2 id="heartPlaceTitle">Şevval</h2>
+    <p class="heart-place-line" id="heartPlaceLine">Herkes hayatımıza dokunur...</p>
+    <div class="heart-place-finale" id="heartPlaceFinale">
+      <strong>Burası sana ait.</strong>
+      <small>01.08.2025'ten beri</small>
+    </div>
+    <button class="heart-place-close" id="heartPlaceClose" type="button">Kalbimde kalsın</button>
+  </div>
+</div>
+<div class="time-freeze-overlay" id="timeFreezeOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="timeFreezeTitle">
+  <div class="time-freeze-stars" aria-hidden="true"></div>
+  <div class="time-freeze-panel">
+    <div class="time-freeze-hourglass" aria-hidden="true">⌛</div>
+    <p class="time-freeze-kicker">BİRKAÇ SANİYELİĞİNE</p>
+    <h2 id="timeFreezeTitle">Zaman durdu...</h2>
+    <div class="time-freeze-counter" aria-label="Durdurulan tanışma sayacı">
+      <div><strong id="freezeDays">0</strong><small>GÜN</small></div>
+      <div><strong id="freezeHours">00</strong><small>SAAT</small></div>
+      <div><strong id="freezeMinutes">00</strong><small>DAKİKA</small></div>
+      <div><strong id="freezeSeconds">00</strong><small>SANİYE</small></div>
+    </div>
+    <p class="time-freeze-line" id="timeFreezeLine">Eğer elimde olsaydı...</p>
+    <div class="time-freeze-progress"><span id="timeFreezeProgress"></span></div>
+    <small class="time-freeze-hint">Zaman birazdan yeniden akacak...</small>
+  </div>
+</div>
+<div class="bedtime-world" id="bedtimeWorld" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bedtimeWorldTitle">
+  <img class="bedtime-world-image" src="assets/seni-uyuttugum-masal.webp" alt="Karlı gökdelen manzaralı evde şömine karşısında çocukları ve kedileriyle oturan Şevval ve Furkan">
+  <div class="bedtime-world-shade" aria-hidden="true"></div>
+  <div class="bedtime-world-fire" aria-hidden="true"></div>
+  <div class="bedtime-world-snow" id="bedtimeWorldSnow" aria-hidden="true"></div>
+  <button class="bedtime-world-close" id="closeBedtimeTale" type="button" aria-label="Masalı kapat">×</button>
+  <button class="bedtime-world-sound" id="bedtimeSoundToggle" type="button" aria-pressed="true"><span aria-hidden="true">♩</span> Şömine sesi açık</button>
+  <div class="bedtime-world-copy">
+    <p>İŞTE, SANA ANLATTIĞIM YER…</p>
+    <h2 id="bedtimeWorldTitle">Seni Uyuttuğum Masal</h2>
+    <div>
+      Dışarıda kar yağıyor. Şömine usulca yanıyor.<br>
+      Çocuklarımız yanımızda, kedilerimiz çoktan uyumuş…<br>
+      Sen yine bana sarılmışsın.<br>
+      Ve ben, hikâyenin en güzel yerinde sana bakıyorum.
+    </div>
+    <button class="bedtime-world-continue" id="continueToSleepMemory" type="button">Devam Et <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+<div class="sleep-memory-world" id="sleepMemoryWorld" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sleepMemoryWorldTitle">
+  <div class="sleep-memory-frames">
+    <div class="sleep-memory-frame sleep-memory-frame-1 is-active" role="img" aria-label="Şevval başını Furkan'ın kucağına koymuş şekilde huzurla uzanıyor"></div>
+    <div class="sleep-memory-frame sleep-memory-frame-2" role="img" aria-label="Furkan Şevval'in saçlarını okşarken Şevval gözlerini kapatıyor"></div>
+    <div class="sleep-memory-frame sleep-memory-frame-3" role="img" aria-label="Furkan uyuyan Şevval'i alnından öpüyor"></div>
+  </div>
+  <div class="sleep-memory-shade" aria-hidden="true"></div>
+  <div class="sleep-memory-snow" aria-hidden="true"></div>
+  <button class="sleep-memory-back" id="backToBedtimeTale" type="button"><span aria-hidden="true">←</span> Masala Dön</button>
+  <button class="sleep-memory-close" id="closeSleepMemory" type="button" aria-label="Sahneyi kapat">×</button>
+  <div class="sleep-memory-copy">
+    <p>SADECE İKİMİZ</p>
+    <h2 id="sleepMemoryWorldTitle">Seni Uyuturken</h2>
+    <div class="sleep-memory-story" id="sleepMemoryStory">Başını kucağıma koyduğunda bütün dünya biraz daha sessiz olurdu.</div>
+    <div class="sleep-memory-dots" aria-label="Etkileşim ilerlemesi"><i class="is-active"></i><i></i><i></i></div>
+    <button class="sleep-memory-action" id="sleepMemoryAction" type="button">Saçlarını Okşa</button>
+    <p class="sleep-memory-final" id="sleepMemoryFinal" hidden>Sen uyurken bile sana bakmak, gecenin en güzel hikâyesiydi.</p>
+  </div>
+</div>
+<div aria-hidden="true" class="bottom-nav" id="bottomNav"><button class="active" data-go="home"><span>⌂</span><small>Ana Sayfa</small></button><button data-go="story"><span>▧</span><small>Anılar</small></button><button class="nav-heart" data-go="chat"><span>✦</span></button><button data-go="message"><span>✉</span><small>Mesaj</small></button><button data-go="music"><span>♫</span><small>Şarkılar</small></button></div>
+<div aria-hidden="true" class="photo-modal" id="photoModal"><button id="closePhoto">×</button><div class="photo-stage"><img alt="Büyütülmüş fotoğraf" id="modalPhoto" src=""/><div class="photo-note"><p id="photoNote"></p></div></div></div>
+<div aria-hidden="true" class="experience-modal" id="experienceModal"><div class="experience-sheet"><button class="sheet-close" id="sheetClose">×</button><div id="sheetContent"></div></div></div>
+<div class="final-notification" id="finalNotification" aria-hidden="true"><div class="final-note-card"><button class="final-note-close" id="dismissNotification" aria-label="Kapat">×</button><div class="final-note-orbit"><span>♡</span></div><small>SENİN İÇİN SON BİR NOT</small><h3>Gitmeden önce...</h3><p>Sana söylemek istediğim küçücük ama içten bir şey kaldı.</p><button class="final-note-open" id="notificationCard">Mesajı aç <span>→</span></button><button class="final-note-later" id="notificationLater">Biraz daha burada kal</button></div></div>
+<div class="final-screen" id="finalScreen"><button id="closeFinal" aria-label="Kapat">×</button><div class="final-screen-inner final-letter"><small>SON BİR ŞEY DAHA...</small><h2>Umarım sevmişsindir. 💙</h2><p>Değerlendirmeni bana yazarak belirtirsen sevinirim. Ben yaparken çok eğlendim ve her detayını seni düşünerek hazırladım.</p><p>Duygusallık istememiştin; o yüzden eskileri fazla açmadım. Seni duygulandırmak yerine şaşırtmak, biraz da eğlendirmek istedim.</p><p>Tüm yazıları ben yazdım ama daha düzenli olması için yapay zekâya düzenlettim. İnşallah samimiyetsiz hissettirmemiştir; hepsini gerçekten içten yazdım.</p><p>Hayatında bir daha böyle bir hediye alır mısın bilmiyorum...</p><p class="final-joke"><strong>Şaka şaka. 😌</strong><br/>Manipüleci değilim...<br/><b>Romantiğim. 💙</b></p><div class="final-big-heart navy-heart">♥</div><h3>Ve son olarak...</h3><div class="final-petnames"><strong>Yeniden iyi ki doğdunnn...</strong><br/><b>Aşkımmmmmmm...</b><br/><b>Güzelimmmmm...</b><br/><b>Bitanemmmmm...</b><br/><b>Yavrummmmmmm...</b><br/><b>Çiçeğimmmm...</b><br/><b>Kelebeğimmmm...</b><br/><b>Güneşimmmm...</b><br/><b>Gecemmm...</b><br/><b>Yıldızımın...</b><br/><b>Hatunummm...</b><br/><b>Ömrümmmmmm...</b><br/><b>Hayatımmmm...</b><br/><b>Aşk bahçemmmm...</b><br/><b>Karımmmm...</b><br/><b>Miniğimmmmmmm...</b><br/><b>Prensesimmmmm...</b></div><p class="final-love">Seni çok çok çok çokkk seviyorummmmmmmmmmmm 💙</p><em class="final-signature">Tüm kalbimlee... 💙</em></div></div>
+<audio id="audio" preload="metadata" src="assets/its-snowing-best-part.mp3"></audio>
+<script src="script.js"></script>
+<script src="music-demo.js"></script>
+</body></html>
